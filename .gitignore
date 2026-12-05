@@ -1,0 +1,28 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local workspace agent configs (never publish)
+.agents/
+AGENTS.md
+
+# Temporary logs & caches
+*.log
+npm-debug.log*
+.turbo/
+.vercel/
