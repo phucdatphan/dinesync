@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DineSync Design System — Crisp FinTech Flat Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ds-bg-canvas);
+      color: var(--ds-ink-primary);
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-text-base);
+      line-height: var(--ds-leading-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--ds-space-8) var(--ds-space-4) var(--ds-space-12);
+    }
+
+    .hero {
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-card);
+      padding: var(--ds-space-6);
+      margin-bottom: var(--ds-space-6);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--ds-space-4);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--ds-font-mono);
+      font-size: var(--ds-text-xs);
+      font-weight: 600;
+      color: var(--ds-primary-ink);
+      background: var(--ds-primary-tint);
+      border: 1px solid var(--ds-status-success-border);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--ds-radius-badge);
+      margin-bottom: var(--ds-space-2);
+    }
+
+    .hero h1 {
+      margin: 0 0 var(--ds-space-1);
+      font-size: var(--ds-text-2xl);
+      line-height: var(--ds-leading-tight);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--ds-ink-muted);
+      font-size: var(--ds-text-sm);
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-space-2);
+    }
+
+    .meta-pill {
+      font-family: var(--ds-font-mono);
+      font-size: var(--ds-text-xs);
+      background: var(--ds-bg-subtle);
+      color: var(--ds-ink-secondary);
+      border: 1px solid var(--ds-border-hairline);
+      padding: 6px 10px;
+      border-radius: var(--ds-radius-badge);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--ds-space-6);
+    }
+
+    @media (min-width: 960px) {
+      .grid-2 {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .section-card {
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-card);
+      padding: var(--ds-space-6);
+      margin-bottom: var(--ds-space-6);
+    }
+
+    .section-title {
+      margin: 0 0 var(--ds-space-1);
+      font-size: var(--ds-text-lg);
+      line-height: var(--ds-leading-tight);
+      font-weight: 700;
+    }
+
+    .section-sub {
+      margin: 0 0 var(--ds-space-5);
+      font-size: var(--ds-text-sm);
+      color: var(--ds-ink-muted);
+    }
+
+    /* Palette Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--ds-space-3);
+    }
+
+    .swatch {
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-control);
+      overflow: hidden;
+      background: var(--ds-bg-surface);
+    }
+
+    .swatch-color {
+      height: 58px;
+      padding: var(--ds-space-2);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--ds-border-hairline);
+    }
+
+    .contrast-tag {
+      font-family: var(--ds-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--ds-bg-surface);
+      color: var(--ds-ink-primary);
+      border: 1px solid var(--ds-border-hairline);
+    }
+
+    .swatch-meta {
+      padding: var(--ds-space-3);
+    }
+
+    .swatch-name {
+      font-size: var(--ds-text-sm);
+      font-weight: 600;
+      margin: 0 0 2px;
+    }
+
+    .swatch-token {
+      font-family: var(--ds-font-mono);
+      font-size: 11px;
+      color: var(--ds-ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .swatch-desc {
+      font-size: var(--ds-text-xs);
+      color: var(--ds-ink-secondary);
+      margin: 0;
+    }
+
+    /* Status Badges */
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-space-3);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--ds-radius-pill);
+      font-size: var(--ds-text-xs);
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .badge-pending { background: var(--ds-status-pending-bg); color: var(--ds-status-pending-ink); border-color: var(--ds-status-pending-border); }
+    .badge-delta { background: var(--ds-status-delta-bg); color: var(--ds-status-delta-ink); border-color: var(--ds-status-delta-border); }
+    .badge-warning { background: var(--ds-status-warning-bg); color: var(--ds-status-warning-ink); border-color: var(--ds-status-warning-border); }
+    .badge-danger { background: var(--ds-status-danger-bg); color: var(--ds-status-danger-ink); border-color: var(--ds-status-danger-border); }
+    .badge-refund { background: var(--ds-status-refund-bg); color: var(--ds-status-refund-ink); border-color: var(--ds-status-refund-border); }
+    .badge-success { background: var(--ds-status-success-bg); color: var(--ds-status-success-ink); border-color: var(--ds-status-success-border); }
+
+    /* Typography & Receipt Table */
+    .type-row {
+      padding: var(--ds-space-3) 0;
+      border-bottom: 1px solid var(--ds-border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .type-row:last-child { border-bottom: none; }
+    .type-label {
+      font-family: var(--ds-font-mono);
+      font-size: 11px;
+      color: var(--ds-ink-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--ds-space-4);
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-control);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--ds-text-sm);
+    }
+
+    th {
+      background: var(--ds-bg-subtle);
+      color: var(--ds-ink-secondary);
+      font-weight: 600;
+      font-size: var(--ds-text-xs);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--ds-border-hairline);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--ds-border-hairline);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; }
+    .total-row {
+      background: var(--ds-primary-tint);
+      color: var(--ds-primary-ink);
+      font-weight: 700;
+    }
+
+    /* Mobile 390px Interactive Frame */
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      background: var(--ds-bg-canvas);
+      border: 2px solid var(--ds-ink-primary);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .phone-header {
+      background: var(--ds-bg-surface);
+      border-bottom: 1px solid var(--ds-border-hairline);
+      padding: var(--ds-space-3) var(--ds-space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .room-code {
+      font-family: var(--ds-font-mono);
+      font-size: var(--ds-text-xs);
+      font-weight: 600;
+      color: var(--ds-primary-ink);
+      background: var(--ds-primary-tint);
+      padding: 4px 8px;
+      border-radius: var(--ds-radius-badge);
+    }
+
+    .phone-body {
+      padding: var(--ds-space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-space-4);
+    }
+
+    .specimen-box {
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-card);
+      padding: var(--ds-space-4);
+      transition: background-color var(--ds-dur-base) var(--ds-ease), border-color var(--ds-dur-base) var(--ds-ease);
+    }
+
+    .specimen-label {
+      font-family: var(--ds-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ds-ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--ds-space-2);
+    }
+
+    /* Interactive Veto Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-chip-gap);
+    }
+
+    .veto-chip {
+      min-height: var(--ds-touch-min);
+      padding: 0 14px;
+      border-radius: var(--ds-radius-pill);
+      border: 1px solid var(--ds-border-interactive);
+      background: var(--ds-bg-surface);
+      color: var(--ds-ink-primary);
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-text-sm);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color var(--ds-dur-fast) var(--ds-ease), border-color var(--ds-dur-fast) var(--ds-ease);
+    }
+
+    .veto-chip:hover { background: var(--ds-bg-subtle); }
+    .veto-chip[aria-pressed="true"] {
+      background: var(--ds-status-danger-bg);
+      color: var(--ds-status-danger-ink);
+      border-color: var(--ds-danger-cta);
+      font-weight: 600;
+    }
+
+    .helper-msg {
+      margin: var(--ds-space-2) 0 0;
+      font-size: var(--ds-text-xs);
+      color: var(--ds-ink-muted);
+      min-height: 18px;
+    }
+    .helper-msg.warn { color: var(--ds-status-warning-ink); font-weight: 600; }
+
+    /* Interactive Claim Cards */
+    .claim-card {
+      width: 100%;
+      text-align: left;
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-control);
+      padding: var(--ds-space-3);
+      cursor: pointer;
+      font-family: var(--ds-font-sans);
+      transition: background-color var(--ds-dur-fast) var(--ds-ease), border-color var(--ds-dur-fast) var(--ds-ease);
+    }
+
+    .claim-card.claimed {
+      background: var(--ds-primary-tint);
+      border-color: var(--ds-primary);
+    }
+
+    .claim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--ds-space-2);
+    }
+
+    .claim-title {
+      font-size: var(--ds-text-base);
+      font-weight: 600;
+      color: var(--ds-ink-primary);
+    }
+
+    .claim-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--ds-space-2);
+      gap: var(--ds-space-2);
+      flex-wrap: wrap;
+    }
+
+    .avatar-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--ds-radius-pill);
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-hairline);
+      color: var(--ds-ink-secondary);
+    }
+
+    .avatar-chip.me {
+      background: var(--ds-primary);
+      border-color: var(--ds-primary);
+      color: var(--ds-on-primary);
+    }
+
+    /* Counted Units Stepper */
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-space-2);
+      margin-top: var(--ds-space-3);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ds-space-2);
+    }
+
+    .step-btn {
+      width: var(--ds-touch-min);
+      height: var(--ds-touch-min);
+      border-radius: var(--ds-radius-control);
+      border: 1px solid var(--ds-border-interactive);
+      background: var(--ds-bg-surface);
+      color: var(--ds-ink-primary);
+      font-family: var(--ds-font-mono);
+      font-size: var(--ds-text-lg);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:hover { background: var(--ds-bg-subtle); }
+    .step-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* VietQR Dark Ambient Specimen */
+    .qr-specimen {
+      text-align: center;
+      transition: background-color var(--ds-dur-base) var(--ds-ease), color var(--ds-dur-base) var(--ds-ease);
+    }
+
+    .qr-specimen.dark-ambient {
+      background: var(--ds-ink-primary);
+      border-color: var(--ds-ink-secondary);
+      color: var(--ds-on-primary);
+    }
+
+    .qr-specimen.dark-ambient .specimen-label,
+    .qr-specimen.dark-ambient .qr-memo {
+      color: var(--ds-border-hairline);
+    }
+
+    .qr-amount {
+      font-size: var(--ds-text-2xl);
+      font-weight: 700;
+      margin: var(--ds-space-2) 0 4px;
+    }
+
+    .qr-memo {
+      font-family: var(--ds-font-mono);
+      font-size: var(--ds-text-xs);
+      color: var(--ds-ink-muted);
+      margin-bottom: var(--ds-space-3);
+    }
+
+    .btn-secondary {
+      min-height: var(--ds-touch-min);
+      padding: 0 14px;
+      border-radius: var(--ds-radius-control);
+      border: 1px solid var(--ds-border-interactive);
+      background: var(--ds-bg-surface);
+      color: var(--ds-ink-primary);
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: var(--ds-space-3);
+    }
+
+    /* Sticky Bottom Bar Specimen */
+    .bottom-bar {
+      background: var(--ds-bg-surface);
+      border-top: 1px solid var(--ds-border-hairline);
+      min-height: var(--ds-bottom-bar-h);
+      padding: var(--ds-space-3) var(--ds-space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-space-3);
+    }
+
+    .btn-primary {
+      min-height: var(--ds-touch-min);
+      padding: 0 16px;
+      border: none;
+      border-radius: var(--ds-radius-control);
+      background: var(--ds-primary);
+      color: var(--ds-on-primary);
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--ds-dur-fast) var(--ds-ease);
+    }
+    .btn-primary:hover { background: var(--ds-primary-hover); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <span class="hero-eyebrow">DINESYNC DESIGN SYSTEM · SPRINT 1</span>
+        <h1>Crisp FinTech Flat</h1>
+        <p>Hệ thống token thị giác tối ưu cho thao tác 1 tay, quán ánh sáng yếu và số liệu tài chính không sai số.</p>
+      </div>
+      <div class="meta-pills">
+        <span class="meta-pill">Be Vietnam Pro + JetBrains Mono</span>
+        <span class="meta-pill">WCAG 2.1 AA (&ge; 4.5:1)</span>
+        <span class="meta-pill">Touch &ge; 44&times;44px</span>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <!-- LEFT COLUMN: TOKENS, BADGES, TYPOGRAPHY -->
+      <div>
+        <!-- 1. Palette -->
+        <section class="section-card">
+          <h2 class="section-title">1. Bảng màu &amp; Tỷ lệ tương phản</h2>
+          <p class="section-sub">Toàn bộ màu chữ và viền tương tác được kiểm chứng tỷ lệ tương phản trên bề mặt thực tế.</p>
+          <div class="swatch-grid">
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--ds-bg-canvas);">
+                <span class="contrast-tag">Nền trang</span>
+              </div>
+              <div class="swatch-meta">
+                <p class="swatch-name">Canvas Paper</p>
+                <p class="swatch-token">--ds-bg-canvas · #F8FAFC</p>
+                <p class="swatch-desc">Nền mát giảm chói khi mở ngoài trời.</p>
+              </div>
+            </div>
+
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--ds-ink-primary); color: #fff;">
+                <span class="contrast-tag">17.85:1</span>
+              </div>
+              <div class="swatch-meta">
+                <p class="swatch-name">Ink Primary</p>
+                <p class="swatch-token">--ds-ink-primary · #0F172A</p>
+                <p class="swatch-desc">Tiêu đề, tên món và số tiền chính.</p>
+              </div>
+            </div>
+
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--ds-primary);">
+                <span class="contrast-tag">5.48:1</span>
+              </div>
+              <div class="swatch-meta">
+                <p class="swatch-name">Primary Emerald</p>
+                <p class="swatch-token">--ds-primary · #047857</p>
+                <p class="swatch-desc">CTA chính, thẻ đã chạm, focus ring.</p>
+              </div>
+            </div>
+
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--ds-danger-cta);">
+                <span class="contrast-tag">4.83:1</span>
+              </div>
+              <div class="swatch-meta">
+                <p class="swatch-name">Danger Crimson</p>
+                <p class="swatch-token">--ds-danger-cta · #DC2626</p>
+                <p class="swatch-desc">Báo sai sót, Veto, cảnh báo đổi STK.</p>
+              </div>
+            </div>
+
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--ds-status-warning-bg);">
+                <span class="contrast-tag">6.37:1</span>
+              </div>
+              <div class="swatch-meta">
+                <p class="swatch-name">Warning Amber</p>
+                <p class="swatch-token">--ds-status-warning-bg · #FEF3C7</p>
+                <p class="swatch-desc">Chờ xác nhận, Cooldown, món thiếu.</p>
+              </div>
+            </div>
+
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--ds-status-refund-bg);">
+                <span class="contrast-tag">8.06:1</span>
+              </div>
+              <div class="swatch-meta">
+                <p class="swatch-name">Refund Indigo</p>
+                <p class="swatch-token">--ds-status-refund-bg · #E0E7FF</p>
+                <p class="swatch-desc">Tách riêng trạng thái Host hoàn tiền.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 6 Settlement States + Domain Badges -->
+        <section class="section-card">
+          <h2 class="section-title">2. Ngữ nghĩa 6 Trạng Thái Đối Soát &amp; Nghiệp Vụ</h2>
+          <p class="section-sub">Mỗi trạng thái luôn kết hợp màu nền, viền, icon SVG và nhãn chữ — không dựa vào màu đơn lẻ.</p>
+          <div class="badge-list">
+            <span class="badge badge-pending">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              PENDING · Chờ chuyển
+            </span>
+            <span class="badge badge-delta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              PENDING_DELTA · Chuyển bù +20.000đ
+            </span>
+            <span class="badge badge-warning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+              CLAIMED_PAID · Chờ Host duyệt
+            </span>
+            <span class="badge badge-danger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+              DISPUTED · Báo sai sót
+            </span>
+            <span class="badge badge-refund">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 010 8h-1"/></svg>
+              REFUND_DUE · Host hoàn lại
+            </span>
+            <span class="badge badge-success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+              CONFIRMED · Đã hoàn tất
+            </span>
+            <span class="badge badge-warning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Vừa ăn hôm qua (-40đ Cooldown)
+            </span>
+          </div>
+        </section>
+
+        <!-- 3. Vietnamese Typography & Tabular Nums -->
+        <section class="section-card">
+          <h2 class="section-title">3. Typography Tiếng Việt &amp; Căn Lề Số Tiền</h2>
+          <p class="section-sub">`Be Vietnam Pro` hiển thị rõ dấu ở cỡ nhỏ; `JetBrains Mono` bật `tabular-nums` giúp cột tiền thẳng hàng.</p>
+
+          <div class="type-row">
+            <span class="type-label">H1 · Be Vietnam Pro 22px / 700</span>
+            <span style="font-size: var(--ds-text-xl); font-weight: 700; line-height: var(--ds-leading-tight);">Lẩu Thái Chua Cay &amp; Nướng Ngói — Bàn 04</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">Body · Be Vietnam Pro 16px / 500</span>
+            <span>Cơm sườn bì chả trứng ốp la, thêm đồ chua, không hành phi · Trà sữa ô long 30% đường ít đá.</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">Money Hero · JetBrains Mono 28px / 700 · tabular-nums</span>
+            <span class="ds-money" style="font-size: var(--ds-text-2xl); font-weight: 700; color: var(--ds-primary);">180.000đ</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thành viên</th>
+                  <th class="num">Tiền món</th>
+                  <th class="num">Giảm -25% (trần 40k)</th>
+                  <th class="num">Ship đều</th>
+                  <th class="num">Phải trả</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tuấn</td>
+                  <td class="num ds-money">90.000đ</td>
+                  <td class="num ds-money">-18.000đ</td>
+                  <td class="num ds-money">+6.667đ</td>
+                  <td class="num ds-money"><strong>78.667đ</strong></td>
+                </tr>
+                <tr>
+                  <td>Minh (Host)</td>
+                  <td class="num ds-money">65.000đ</td>
+                  <td class="num ds-money">-13.000đ</td>
+                  <td class="num ds-money">+6.667đ</td>
+                  <td class="num ds-money"><strong>58.667đ</strong></td>
+                </tr>
+                <tr>
+                  <td>Lan</td>
+                  <td class="num ds-money">45.000đ</td>
+                  <td class="num ds-money">-9.000đ</td>
+                  <td class="num ds-money">+6.666đ</td>
+                  <td class="num ds-money"><strong>42.666đ</strong></td>
+                </tr>
+                <tr class="total-row">
+                  <td>Tổng (Khớp 0đ sai số)</td>
+                  <td class="num ds-money">200.000đ</td>
+                  <td class="num ds-money">-40.000đ</td>
+                  <td class="num ds-money">+20.000đ</td>
+                  <td class="num ds-money">180.000đ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: INTERACTIVE 390PX MOBILE SPECIMENS -->
+      <div>
+        <div class="phone-frame" aria-label="Mẫu thành phần giao diện di động 390px">
+          <div class="phone-header">
+            <strong style="font-size: var(--ds-text-sm);">Thử nghiệm tương tác (390px)</strong>
+            <span class="room-code">ROOM: K7P2M9</span>
+          </div>
+
+          <div class="phone-body">
+            <!-- Specimen A: Interactive Veto Chips -->
+            <div class="specimen-box">
+              <div class="specimen-label">C1 · Thẻ Veto (Tối đa 2 · Loại trừ &le;50k / &le;100k)</div>
+              <div class="chip-row" id="vetoGroup">
+                <button type="button" class="veto-chip ds-focus-ring" data-tag="NO_SOUP" aria-pressed="false">Không đồ nước</button>
+                <button type="button" class="veto-chip ds-focus-ring" data-tag="NO_SPICY" aria-pressed="false">Không cay</button>
+                <button type="button" class="veto-chip ds-focus-ring" data-tag="BUDGET_50K" aria-pressed="false">&le; 50.000đ</button>
+                <button type="button" class="veto-chip ds-focus-ring" data-tag="BUDGET_100K" aria-pressed="false">&le; 100.000đ</button>
+              </div>
+              <p class="helper-msg" id="vetoHelper">Bấm chọn tối đa 2 tiêu chí bạn muốn loại trừ hôm nay.</p>
+            </div>
+
+            <!-- Specimen B: Self-Claim & Counted Units -->
+            <div class="specimen-box">
+              <div class="specimen-label">C3 · Chạm món chung vs Đếm số lượng</div>
+
+              <button type="button" class="claim-card claimed ds-focus-ring" id="sharedCard" aria-pressed="true">
+                <div class="claim-top">
+                  <div>
+                    <div class="claim-title">Nồi lẩu Thái lớn</div>
+                    <span class="badge badge-success" style="margin-top: 4px;">SHARED_POOL · Chia đều</span>
+                  </div>
+                  <div class="ds-money" style="font-weight: 700;">320.000đ</div>
+                </div>
+                <div class="claim-meta">
+                  <div class="avatar-group" id="sharedAvatars">
+                    <span class="avatar-chip">Minh</span>
+                    <span class="avatar-chip">Tuấn</span>
+                    <span class="avatar-chip">Hoa</span>
+                    <span class="avatar-chip me">Lan (Bạn)</span>
+                  </div>
+                  <span class="ds-money" id="sharedShare" style="font-size: var(--ds-text-sm); font-weight: 700; color: var(--ds-primary-ink);">1/4 · 80.000đ</span>
+                </div>
+              </button>
+
+              <div class="claim-card" style="margin-top: var(--ds-space-3); cursor: default;" id="countedCard">
+                <div class="claim-top">
+                  <div>
+                    <div class="claim-title">3 lon bia Tiger</div>
+                    <span class="badge badge-warning" id="countedBadge" style="margin-top: 4px;">COUNTED_UNITS · Đã nhận 2/3 lon (thiếu 1)</span>
+                  </div>
+                  <div class="ds-money" style="font-weight: 700;">75.000đ</div>
+                </div>
+                <div class="stepper-row">
+                  <span style="font-size: var(--ds-text-xs); color: var(--ds-ink-secondary);">Phần của Minh: <strong class="ds-money">2</strong> · Tuấn:</span>
+                  <div class="stepper">
+                    <button type="button" class="step-btn ds-focus-ring" id="beerMinus" aria-label="Giảm số lon bia">-</button>
+                    <span class="ds-money" id="beerTuan" style="min-width: 24px; text-align: center; font-weight: 700;">0</span>
+                    <button type="button" class="step-btn ds-focus-ring" id="beerPlus" aria-label="Tăng số lon bia">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Specimen C: VietQR Quiet Zone -->
+            <div class="specimen-box qr-specimen" id="qrSpecimen">
+              <div class="specimen-label">C4 · VietQR Bất Biến Nền Trắng (Quiet Zone 16px)</div>
+              <div class="qr-amount ds-money">42.666đ</div>
+              <div class="qr-memo">DS K7P2M9 LAN · Vietcombank</div>
+
+              <div class="ds-qr-frame" role="img" aria-label="Mã VietQR mẫu đặt trên vùng trắng Quiet Zone 16px">
+                <svg width="132" height="132" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect width="29" height="29" fill="#FFFFFF"/>
+                  <path fill="#0F172A" d="M1,1h7v7h-7z M2,2v5h5v-5z M3,3h3v3h-3z M21,1h7v7h-7z M22,2v5h5v-5z M23,3h3v3h-3z M1,21h7v7h-7z M2,22v5h5v-5z M3,23h3v3h-3z M10,2h2v2h-2z M14,1h3v2h-3z M11,5h4v2h-4z M17,4h2v4h-2z M2,10h3v2h-3z M7,10h2v3h-2z M11,9h5v2h-5z M18,10h3v2h-3z M24,10h3v3h-3z M1,14h4v3h-4z M8,14h4v4h-4z M14,13h3v3h-3z M19,14h4v2h-4z M25,15h3v3h-3z M4,18h3v2h-3z M13,18h2v3h-2z M17,18h5v2h-5z M10,22h3v3h-3z M15,21h4v2h-4z M21,21h3v4h-3z M26,21h2v3h-2z M11,26h5v2h-5z M19,25h4v3h-4z M25,26h3v2h-3z"/>
+                </svg>
+              </div>
+
+              <div>
+                <button type="button" class="btn-secondary ds-focus-ring" id="toggleAmbient">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+                  Thử nền quán tối (Dark Ambient)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Bottom Bar -->
+          <div class="bottom-bar">
+            <div>
+              <div style="font-size: var(--ds-text-xs); color: var(--ds-ink-muted);">Tạm tính của Lan</div>
+              <div class="ds-money" id="bottomSubtotal" style="font-size: var(--ds-text-lg); font-weight: 700;">80.000đ</div>
+            </div>
+            <button type="button" class="btn-primary ds-focus-ring">Khóa hóa đơn &amp; VietQR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 1. Veto Tag Rules (Max 2 + BUDGET_50K/BUDGET_100K mutually exclusive)
+    const vetoGroup = document.getElementById("vetoGroup");
+    const vetoHelper = document.getElementById("vetoHelper");
+    const vetoButtons = Array.from(vetoGroup.querySelectorAll(".veto-chip"));
+
+    vetoButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tag = btn.dataset.tag;
+        const isPressed = btn.getAttribute("aria-pressed") === "true";
+
+        if (isPressed) {
+          btn.setAttribute("aria-pressed", "false");
+          vetoHelper.textContent = "Đã bỏ thẻ loại trừ. Bạn chọn được tối đa 2 thẻ.";
+          vetoHelper.classList.remove("warn");
+          return;
+        }
+
+        // Handle mutually exclusive budget tags
+        if (tag === "BUDGET_50K" || tag === "BUDGET_100K") {
+          const otherTag = tag === "BUDGET_50K" ? "BUDGET_100K" : "BUDGET_50K";
+          const otherBtn = vetoButtons.find((b) => b.dataset.tag === otherTag);
+          if (otherBtn) otherBtn.setAttribute("aria-pressed", "false");
+        }
+
+        const activeCount = vetoButtons.filter((b) => b.getAttribute("aria-pressed") === "true").length;
+        if (activeCount >= 2) {
+          vetoHelper.textContent = "Tối đa 2 thẻ Veto để không lọc quá gắt. Hãy bỏ bớt 1 thẻ trước.";
+          vetoHelper.classList.add("warn");
+          return;
+        }
+
+        btn.setAttribute("aria-pressed", "true");
+        const newCount = activeCount + 1;
+        vetoHelper.textContent = `Đã chọn ${newCount}/2 thẻ loại trừ.`;
+        vetoHelper.classList.remove("warn");
+      });
+    });
+
+    // 2. Shared Pool Card Toggle
+    const sharedCard = document.getElementById("sharedCard");
+    const sharedAvatars = document.getElementById("sharedAvatars");
+    const sharedShare = document.getElementById("sharedShare");
+    const bottomSubtotal = document.getElementById("bottomSubtotal");
+    let lanClaimed = true;
+
+    sharedCard.addEventListener("click", () => {
+      lanClaimed = !lanClaimed;
+      sharedCard.classList.toggle("claimed", lanClaimed);
+      sharedCard.setAttribute("aria-pressed", String(lanClaimed));
+
+      const count = lanClaimed ? 4 : 3;
+      const share = Math.round(320000 / count).toLocaleString("vi-VN") + "đ";
+      sharedShare.textContent = lanClaimed ? `1/4 · ${share}` : `Chưa chọn · (1/3 = ${share})`;
+      bottomSubtotal.textContent = lanClaimed ? share : "0đ";
+
+      const meChip = sharedAvatars.querySelector(".me");
+      if (lanClaimed && !meChip) {
+        const span = document.createElement("span");
+        span.className = "avatar-chip me";
+        span.textContent = "Lan (Bạn)";
+        sharedAvatars.appendChild(span);
+      } else if (!lanClaimed && meChip) {
+        meChip.remove();
+      }
+    });
+
+    // 3. Counted Units Guard (Minh=2, max total=3)
+    const beerMinus = document.getElementById("beerMinus");
+    const beerPlus = document.getElementById("beerPlus");
+    const beerTuan = document.getElementById("beerTuan");
+    const countedBadge = document.getElementById("countedBadge");
+    let tuanUnits = 0;
+
+    function updateBeerUI() {
+      const total = 2 + tuanUnits;
+      beerTuan.textContent = String(tuanUnits);
+      beerMinus.disabled = tuanUnits <= 0;
+      beerPlus.disabled = total >= 3;
+
+      if (total === 3) {
+        countedBadge.className = "badge badge-success";
+        countedBadge.textContent = "COUNTED_UNITS · Đã nhận 3/3 lon (Hợp lệ)";
+      } else {
+        countedBadge.className = "badge badge-warning";
+        countedBadge.textContent = `COUNTED_UNITS · Đã nhận ${total}/3 lon (thiếu ${3 - total})`;
+      }
+    }
+
+    beerMinus.addEventListener("click", () => {
+      if (tuanUnits > 0) { tuanUnits--; updateBeerUI(); }
+    });
+    beerPlus.addEventListener("click", () => {
+      if (2 + tuanUnits < 3) { tuanUnits++; updateBeerUI(); }
+    });
+    updateBeerUI();
+
+    // 4. VietQR Dark Ambient Toggle (Quiet Zone stays #FFFFFF)
+    const qrSpecimen = document.getElementById("qrSpecimen");
+    const toggleAmbient = document.getElementById("toggleAmbient");
+    toggleAmbient.addEventListener("click", () => {
+      const isDark = qrSpecimen.classList.toggle("dark-ambient");
+      toggleAmbient.lastChild.textContent = isDark
+        ? " Quay lại nền sáng"
+        : " Thử nền quán tối (Dark Ambient)";
+    });
+  </script>
+</body>
+</html>
