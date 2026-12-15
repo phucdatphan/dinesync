@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DineSync · Sơ đồ 01 — Hành trình Người dùng &amp; 4 Bối cảnh Sử dụng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/dinesync/tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: var(--ds-space-8) var(--ds-space-4);
+      background: var(--ds-bg-canvas);
+      color: var(--ds-ink-primary);
+      font-family: var(--ds-font-sans);
+      line-height: var(--ds-leading-body);
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; }
+    .header { margin-bottom: var(--ds-space-5); }
+    .eyebrow {
+      font-family: var(--ds-font-mono);
+      font-size: var(--ds-text-xs);
+      font-weight: 600;
+      color: var(--ds-primary-ink);
+      background: var(--ds-primary-tint);
+      border: 1px solid var(--ds-status-success-border);
+      padding: 4px 10px;
+      border-radius: var(--ds-radius-badge);
+      display: inline-block;
+      margin-bottom: var(--ds-space-2);
+    }
+    h1 { margin: 0 0 var(--ds-space-1); font-size: var(--ds-text-2xl); line-height: var(--ds-leading-tight); }
+    .subtitle { margin: 0; font-size: var(--ds-text-sm); color: var(--ds-ink-muted); }
+    .diagram-shell {
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-card);
+      padding: var(--ds-space-4);
+      overflow-x: auto;
+      margin-bottom: var(--ds-space-5);
+    }
+    .diagram-shell svg { display: block; min-width: 960px; width: 100%; height: auto; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--ds-space-4);
+    }
+    .card {
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-card);
+      padding: var(--ds-space-4);
+    }
+    .card h2 { margin: 0 0 6px; font-size: var(--ds-text-base); font-weight: 700; }
+    .card p { margin: 0; font-size: var(--ds-text-sm); color: var(--ds-ink-secondary); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <span class="eyebrow">SƠ ĐỒ 01 / 05 · USER JOURNEY MAP</span>
+      <h1>Hành trình Người dùng &amp; 4 Bối cảnh Sử dụng (Minh — Host)</h1>
+      <p class="subtitle">Trục cảm xúc đi từ bàn làm việc trưa (C1–C2) đến quán lẩu ánh sáng yếu (C3) và bãi giữ xe khi thanh toán (C4).</p>
+    </header>
+
+    <section class="diagram-shell" aria-label="Biểu đồ hành trình người dùng 5 giai đoạn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" role="img" aria-labelledby="journey-title journey-desc">
+        <title id="journey-title">DineSync — Hành trình Người dùng &amp; 4 Bối cảnh Sử dụng (Minh, Host)</title>
+        <desc id="journey-desc">Bản đồ hành trình 5 giai đoạn từ lúc tạo phòng ở văn phòng, chọn quán 60 giây, tự chạm món tại bàn lẩu tối ồn (điểm nghẽn ma sát cao nhất), tính phân bổ 0đ sai số đến quét VietQR ở bãi giữ xe.</desc>
+        <style>
+          .bg-paper { fill: #F8FAFC; }
+          .eyebrow-svg { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #475569; letter-spacing: 0.08em; }
+          .stage-title { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
+          .axis-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #475569; letter-spacing: 0.06em; }
+          .cell-main { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 13px; font-weight: 600; fill: #0F172A; }
+          .cell-sub { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 12px; font-weight: 400; fill: #334155; }
+          .cell-guard { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; fill: #047857; }
+          .pain-text { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #991B1B; }
+          .dot-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #475569; }
+          .dot-label-focal { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 700; fill: #DC2626; }
+          .legend-text { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: #334155; }
+        </style>
+        <rect class="bg-paper" x="0" y="0" width="1240" height="600" rx="12" />
+        <g text-anchor="middle">
+          <text class="eyebrow-svg" x="224" y="32">STAGE 1 · C1 (11:15)</text>
+          <text class="stage-title" x="224" y="56">Tạo phòng 5s</text>
+          <text class="eyebrow-svg" x="448" y="32">STAGE 2 · C1 (11:16)</text>
+          <text class="stage-title" x="448" y="56">Chọn quán 60s</text>
+          <text class="eyebrow-svg" x="672" y="32">STAGE 3 · C2/C3 (19:45)</text>
+          <text class="stage-title" x="672" y="56">Gom món / Tự chạm</text>
+          <text class="eyebrow-svg" x="896" y="32">STAGE 4 · C3 (20:35)</text>
+          <text class="stage-title" x="896" y="56">Phân bổ &amp; Khóa bill</text>
+          <text class="eyebrow-svg" x="1120" y="32">STAGE 5 · C4 (20:50)</text>
+          <text class="stage-title" x="1120" y="56">VietQR &amp; Đối soát</text>
+        </g>
+        <g>
+          <line x1="120" y1="104" x2="1224" y2="104" stroke="#0F172A" stroke-opacity="0.10" stroke-width="1" />
+          <line x1="120" y1="164" x2="1224" y2="164" stroke="#0F172A" stroke-opacity="0.10" stroke-width="1" />
+          <line x1="120" y1="224" x2="1224" y2="224" stroke="#0F172A" stroke-opacity="0.10" stroke-width="1" />
+          <text class="axis-label" x="104" y="108" text-anchor="end">HIGH</text>
+          <text class="axis-label" x="104" y="168" text-anchor="end">NEUTRAL</text>
+          <text class="axis-label" x="104" y="228" text-anchor="end">LOW</text>
+          <path d="M 224 134 C 316 134, 356 104, 448 104" fill="none" stroke="#475569" stroke-width="2" />
+          <path d="M 448 104 C 544 104, 576 224, 672 224" fill="none" stroke="#DC2626" stroke-width="2.5" />
+          <path d="M 672 224 C 768 224, 800 134, 896 134" fill="none" stroke="#475569" stroke-width="2" />
+          <path d="M 896 134 C 988 134, 1028 104, 1120 104" fill="none" stroke="#475569" stroke-width="2" />
+          <circle cx="224" cy="134" r="6" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+          <text class="dot-label" x="224" y="120" text-anchor="middle">MED-HIGH</text>
+          <circle cx="448" cy="104" r="6" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+          <text class="dot-label" x="448" y="92" text-anchor="middle">HIGH</text>
+          <circle cx="672" cy="224" r="7" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
+          <text class="dot-label-focal" x="672" y="210" text-anchor="middle">LOW · ĐIỂM NGHẼN</text>
+          <circle cx="896" cy="134" r="6" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+          <text class="dot-label" x="896" y="120" text-anchor="middle">MED-HIGH</text>
+          <circle cx="1120" cy="104" r="6" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+          <text class="dot-label" x="1120" y="92" text-anchor="middle">HIGH</text>
+        </g>
+        <line x1="20" y1="256" x2="1224" y2="256" stroke="#E2E8F0" stroke-width="1.5" />
+        <g>
+          <text class="axis-label" x="104" y="296" text-anchor="end">HÀNH ĐỘNG</text>
+          <g text-anchor="middle">
+            <text class="cell-main" x="224" y="296">Tạo link &amp; QR (0 đăng nhập)</text>
+            <text class="cell-main" x="448" y="296">Chọn ≤2 thẻ Veto + Vote</text>
+            <text class="cell-main" x="672" y="296">Nhập bill · Tự chạm món</text>
+            <text class="cell-main" x="896" y="296">Ship/VAT/Voucher · Khóa</text>
+            <text class="cell-main" x="1120" y="296">Quét VietQR · Xác nhận</text>
+          </g>
+          <rect x="572" y="314" width="200" height="28" rx="4" fill="#FEE2E2" fill-opacity="0.6" stroke="#DC2626" stroke-opacity="0.7" stroke-dasharray="3,3" stroke-width="1" />
+          <text class="pain-text" x="672" y="332" text-anchor="middle">Quán tối, ồn — thao tác 1 tay</text>
+          <rect x="572" y="350" width="200" height="28" rx="4" fill="#FEE2E2" fill-opacity="0.6" stroke="#DC2626" stroke-opacity="0.7" stroke-dasharray="3,3" stroke-width="1" />
+          <text class="pain-text" x="672" y="368" text-anchor="middle">Món đếm lon dễ quên bấm đủ</text>
+        </g>
+        <line x1="20" y1="396" x2="1224" y2="396" stroke="#E2E8F0" stroke-width="1" />
+        <g>
+          <text class="axis-label" x="104" y="434" text-anchor="end">BỐI CẢNH</text>
+          <g text-anchor="middle">
+            <text class="cell-sub" x="224" y="434">Zalo WebView · Di động</text>
+            <text class="cell-sub" x="448" y="434">Bàn làm việc · 15–30s</text>
+            <text class="cell-sub" x="672" y="434">Bàn lẩu/nướng · Cầm 1 tay</text>
+            <text class="cell-sub" x="896" y="434">Màn hình S4 · So bill giấy</text>
+            <text class="cell-sub" x="1120" y="434">Bãi xe · 4G yếu · App NH</text>
+          </g>
+        </g>
+        <line x1="20" y1="464" x2="1224" y2="464" stroke="#E2E8F0" stroke-width="1" />
+        <g>
+          <text class="axis-label" x="104" y="502" text-anchor="end">BẢO VỆ UX</text>
+          <g text-anchor="middle">
+            <text class="cell-guard" x="224" y="502">Lưu STK + Recovery PIN 6 số</text>
+            <text class="cell-guard" x="448" y="502">Cooldown 3d · Soft Veto -35đ</text>
+            <text class="cell-guard" x="672" y="502">Touch ≥44px · Check U=qty</text>
+            <text class="cell-guard" x="896" y="502">BigInt 0đ · expected_rev</text>
+            <text class="cell-guard" x="1120" y="502">Quiet Zone · 0 tin nhắn đòi</text>
+          </g>
+        </g>
+        <line x1="20" y1="540" x2="1224" y2="540" stroke="#CBD5E1" stroke-width="1" />
+        <g transform="translate(120, 568)">
+          <line x1="0" y1="0" x2="28" y2="0" stroke="#475569" stroke-width="2" />
+          <circle cx="14" cy="0" r="4.5" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+          <text class="legend-text" x="38" y="4">Đường cảm xúc xuyên suốt bữa ăn</text>
+          <g transform="translate(340, 0)">
+            <line x1="0" y1="0" x2="28" y2="0" stroke="#DC2626" stroke-width="2.5" />
+            <circle cx="14" cy="0" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5" />
+            <text class="legend-text" x="38" y="4">Điểm nghẽn ma sát cao nhất (Giai đoạn 3)</text>
+          </g>
+          <g transform="translate(720, 0)">
+            <rect x="0" y="-9" width="28" height="18" rx="3" fill="#FEE2E2" fill-opacity="0.6" stroke="#DC2626" stroke-opacity="0.7" stroke-dasharray="3,3" stroke-width="1" />
+            <text class="legend-text" x="38" y="4">Rủi ro môi trường / thao tác cần cơ chế bảo vệ</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>Vì sao chỉ đánh dấu đỏ ở Giai đoạn 3?</h2>
+        <p>Trong một bản đồ hành trình, nếu giai đoạn nào cũng gắn cảnh báo thì đội ngũ sẽ mất trọng tâm. Giai đoạn 3 (bàn ăn ồn, cầm 1 tay, dễ chạm thiếu món đếm số lượng) là nơi quyết định 80% tỷ lệ hoàn tất phiên.</p>
+      </article>
+      <article class="card">
+        <h2>Bảo vệ thao tác vật lý (Thumb-Zone)</h2>
+        <p>Vùng chạm tối thiểu 44×44px, tương phản ≥4.5:1 và thanh tổng tiền cá nhân neo ở đáy màn hình giúp thành viên bấm xong trong dưới 20 giây mà không cần gõ bàn phím.</p>
+      </article>
+      <article class="card">
+        <h2>Ngăn lỗi tính thừa bằng COUNTED_UNITS</h2>
+        <p>Thay vì chỉ kiểm có người chạm hay chưa, món đếm số lượng (bia/nước) chỉ mở khóa sang bước tính tiền khi tổng phần nhận bằng đúng số lượng trên bill giấy.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

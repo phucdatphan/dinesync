@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" width="1240" height="600" role="img" aria-labelledby="journey-title journey-desc">
+  <title id="journey-title">DineSync — Hành trình Người dùng &amp; 4 Bối cảnh Sử dụng (Minh, Host)</title>
+  <desc id="journey-desc">Bản đồ hành trình 5 giai đoạn từ lúc tạo phòng ở văn phòng, chọn quán 60 giây, tự chạm món tại bàn lẩu tối ồn (điểm nghẽn ma sát cao nhất), tính phân bổ 0đ sai số đến quét VietQR ở bãi giữ xe.</desc>
+  <style>
+    .bg-paper { fill: #F8FAFC; }
+    .eyebrow { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #475569; letter-spacing: 0.08em; }
+    .stage-title { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
+    .axis-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #475569; letter-spacing: 0.06em; }
+    .cell-main { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 13px; font-weight: 600; fill: #0F172A; }
+    .cell-sub { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 12px; font-weight: 400; fill: #334155; }
+    .cell-guard { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; fill: #047857; }
+    .pain-text { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #991B1B; }
+    .dot-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #475569; }
+    .dot-label-focal { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 700; fill: #DC2626; }
+    .legend-text { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: #334155; }
+  </style>
+
+  <!-- Canvas -->
+  <rect class="bg-paper" x="0" y="0" width="1240" height="600" rx="12" />
+
+  <!-- Column Header Strip -->
+  <g text-anchor="middle">
+    <text class="eyebrow" x="224" y="32">STAGE 1 · C1 (11:15)</text>
+    <text class="stage-title" x="224" y="56">Tạo phòng 5s</text>
+
+    <text class="eyebrow" x="448" y="32">STAGE 2 · C1 (11:16)</text>
+    <text class="stage-title" x="448" y="56">Chọn quán 60s</text>
+
+    <text class="eyebrow" x="672" y="32">STAGE 3 · C2/C3 (19:45)</text>
+    <text class="stage-title" x="672" y="56">Gom món / Tự chạm</text>
+
+    <text class="eyebrow" x="896" y="32">STAGE 4 · C3 (20:35)</text>
+    <text class="stage-title" x="896" y="56">Phân bổ &amp; Khóa bill</text>
+
+    <text class="eyebrow" x="1120" y="32">STAGE 5 · C4 (20:50)</text>
+    <text class="stage-title" x="1120" y="56">VietQR &amp; Đối soát</text>
+  </g>
+
+  <!-- Sentiment Plot Band (y=84 to y=244) -->
+  <g>
+    <!-- Horizontal reference hairlines -->
+    <line x1="120" y1="104" x2="1224" y2="104" stroke="#0F172A" stroke-opacity="0.10" stroke-width="1" />
+    <line x1="120" y1="164" x2="1224" y2="164" stroke="#0F172A" stroke-opacity="0.10" stroke-width="1" />
+    <line x1="120" y1="224" x2="1224" y2="224" stroke="#0F172A" stroke-opacity="0.10" stroke-width="1" />
+
+    <!-- Axis Labels (horizontal, left margin) -->
+    <text class="axis-label" x="104" y="108" text-anchor="end">HIGH</text>
+    <text class="axis-label" x="104" y="168" text-anchor="end">NEUTRAL</text>
+    <text class="axis-label" x="104" y="228" text-anchor="end">LOW</text>
+
+    <!-- Sentiment Curve Segments -->
+    <!-- Stage 1 (MED-HIGH 134) -> Stage 2 (HIGH 104) -->
+    <path d="M 224 134 C 316 134, 356 104, 448 104" fill="none" stroke="#475569" stroke-width="2" />
+    <!-- Stage 2 (HIGH 104) -> Stage 3 (LOW 224) [FOCAL TROUGH SEGMENT] -->
+    <path d="M 448 104 C 544 104, 576 224, 672 224" fill="none" stroke="#DC2626" stroke-width="2.5" />
+    <!-- Stage 3 (LOW 224) -> Stage 4 (MED-HIGH 134) -->
+    <path d="M 672 224 C 768 224, 800 134, 896 134" fill="none" stroke="#475569" stroke-width="2" />
+    <!-- Stage 4 (MED-HIGH 134) -> Stage 5 (HIGH 104) -->
+    <path d="M 896 134 C 988 134, 1028 104, 1120 104" fill="none" stroke="#475569" stroke-width="2" />
+
+    <!-- Dots & Level Tags -->
+    <circle cx="224" cy="134" r="6" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+    <text class="dot-label" x="224" y="120" text-anchor="middle">MED-HIGH</text>
+
+    <circle cx="448" cy="104" r="6" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+    <text class="dot-label" x="448" y="92" text-anchor="middle">HIGH</text>
+
+    <circle cx="672" cy="224" r="7" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
+    <text class="dot-label-focal" x="672" y="210" text-anchor="middle">LOW · ĐIỂM NGHẼN</text>
+
+    <circle cx="896" cy="134" r="6" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+    <text class="dot-label" x="896" y="120" text-anchor="middle">MED-HIGH</text>
+
+    <circle cx="1120" cy="104" r="6" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+    <text class="dot-label" x="1120" y="92" text-anchor="middle">HIGH</text>
+  </g>
+
+  <!-- Band Separator -->
+  <line x1="20" y1="256" x2="1224" y2="256" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Row 1: HÀNH ĐỘNG (y=260 to 396) -->
+  <g>
+    <text class="axis-label" x="104" y="296" text-anchor="end">HÀNH ĐỘNG</text>
+    <g text-anchor="middle">
+      <text class="cell-main" x="224" y="296">Tạo link &amp; QR (0 đăng nhập)</text>
+      <text class="cell-main" x="448" y="296">Chọn ≤2 thẻ Veto + Vote</text>
+      <text class="cell-main" x="672" y="296">Nhập bill · Tự chạm món</text>
+      <text class="cell-main" x="896" y="296">Ship/VAT/Voucher · Khóa</text>
+      <text class="cell-main" x="1120" y="296">Quét VietQR · Xác nhận</text>
+    </g>
+
+    <!-- 2 Pain Markers ONLY under Stage 3 Trough -->
+    <g>
+      <rect x="572" y="314" width="200" height="28" rx="4" fill="#FEE2E2" fill-opacity="0.6" stroke="#DC2626" stroke-opacity="0.7" stroke-dasharray="3,3" stroke-width="1" />
+      <text class="pain-text" x="672" y="332" text-anchor="middle">Quán tối, ồn — thao tác 1 tay</text>
+
+      <rect x="572" y="350" width="200" height="28" rx="4" fill="#FEE2E2" fill-opacity="0.6" stroke="#DC2626" stroke-opacity="0.7" stroke-dasharray="3,3" stroke-width="1" />
+      <text class="pain-text" x="672" y="368" text-anchor="middle">Món đếm lon dễ quên bấm đủ</text>
+    </g>
+  </g>
+
+  <line x1="20" y1="396" x2="1224" y2="396" stroke="#E2E8F0" stroke-width="1" />
+
+  <!-- Row 2: BỐI CẢNH (y=400 to 460) -->
+  <g>
+    <text class="axis-label" x="104" y="434" text-anchor="end">BỐI CẢNH</text>
+    <g text-anchor="middle">
+      <text class="cell-sub" x="224" y="434">Zalo WebView · Di động</text>
+      <text class="cell-sub" x="448" y="434">Bàn làm việc · 15–30s</text>
+      <text class="cell-sub" x="672" y="434">Bàn lẩu/nướng · Cầm 1 tay</text>
+      <text class="cell-sub" x="896" y="434">Màn hình S4 · So bill giấy</text>
+      <text class="cell-sub" x="1120" y="434">Bãi xe · 4G yếu · App NH</text>
+    </g>
+  </g>
+
+  <line x1="20" y1="464" x2="1224" y2="464" stroke="#E2E8F0" stroke-width="1" />
+
+  <!-- Row 3: BẢO VỆ UX (y=468 to 528) -->
+  <g>
+    <text class="axis-label" x="104" y="502" text-anchor="end">BẢO VỆ UX</text>
+    <g text-anchor="middle">
+      <text class="cell-guard" x="224" y="502">Lưu STK + Recovery PIN 6 số</text>
+      <text class="cell-guard" x="448" y="502">Cooldown 3d · Soft Veto -35đ</text>
+      <text class="cell-guard" x="672" y="502">Touch ≥44px · Check U=qty</text>
+      <text class="cell-guard" x="896" y="502">BigInt 0đ · expected_rev</text>
+      <text class="cell-guard" x="1120" y="502">Quiet Zone · 0 tin nhắn đòi</text>
+    </g>
+  </g>
+
+  <!-- Footer Legend Strip -->
+  <line x1="20" y1="540" x2="1224" y2="540" stroke="#CBD5E1" stroke-width="1" />
+  <g transform="translate(120, 568)">
+    <!-- Key 1 -->
+    <line x1="0" y1="0" x2="28" y2="0" stroke="#475569" stroke-width="2" />
+    <circle cx="14" cy="0" r="4.5" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+    <text class="legend-text" x="38" y="4">Đường cảm xúc xuyên suốt bữa ăn</text>
+
+    <!-- Key 2 -->
+    <g transform="translate(340, 0)">
+      <line x1="0" y1="0" x2="28" y2="0" stroke="#DC2626" stroke-width="2.5" />
+      <circle cx="14" cy="0" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5" />
+      <text class="legend-text" x="38" y="4">Điểm nghẽn ma sát cao nhất (Giai đoạn 3)</text>
+    </g>
+
+    <!-- Key 3 -->
+    <g transform="translate(720, 0)">
+      <rect x="0" y="-9" width="28" height="18" rx="3" fill="#FEE2E2" fill-opacity="0.6" stroke="#DC2626" stroke-opacity="0.7" stroke-dasharray="3,3" stroke-width="1" />
+      <text class="legend-text" x="38" y="4">Rủi ro môi trường / thao tác cần cơ chế bảo vệ</text>
+    </g>
+  </g>
+</svg>
