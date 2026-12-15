@@ -104,7 +104,7 @@
         <line x1="168" y1="104" x2="292" y2="104" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-ink)" />
         <rect x="176" y="76" width="112" height="22" fill="#F8FAFC" rx="3" />
         <text class="arrow-lbl" x="232" y="90" text-anchor="middle">enable_picking</text>
-        <text class="arrow-lbl" x="232" y="122" text-anchor="middle">[deck &ge; 2]</text>
+        <text class="arrow-lbl" x="232" y="122" text-anchor="middle">[deck ≥ 2]</text>
         <rect class="state-box" x="296" y="76" width="152" height="56" rx="8" />
         <text class="node-name" x="372" y="100" text-anchor="middle">PICKING_LOBBY</text>
         <text class="node-sub" x="372" y="118" text-anchor="middle">Chờ vào phòng</text>
@@ -144,7 +144,7 @@
         <text class="arrow-lbl-focal" x="952" y="320" text-anchor="middle">bill_version bất biến</text>
         <path d="M 952 248 L 952 152 L 668 152 L 668 196" fill="none" stroke="#075985" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-link)" />
         <rect x="692" y="136" width="244" height="32" rx="4" fill="#F8FAFC" />
-        <text class="arrow-lbl-link" x="814" y="148" text-anchor="middle">unlock [CLAIMED_PAID == 0, reason &ge;5c]</text>
+        <text class="arrow-lbl-link" x="814" y="148" text-anchor="middle">unlock [CLAIMED_PAID == 0, reason ≥5c]</text>
         <text class="arrow-lbl-link" x="814" y="162" text-anchor="middle">/ AuditLog, giữ confirmed_paid</text>
         <line x1="1032" y1="296" x2="1096" y2="296" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-ink)" />
         <rect x="1036" y="248" width="60" height="40" rx="4" fill="#F8FAFC" />
@@ -160,7 +160,7 @@
         <text class="node-name-cancel" x="520" y="450" text-anchor="middle">CANCELLED</text>
         <text class="node-sub" x="520" y="468" text-anchor="middle">Phòng đã hủy</text>
         <rect x="644" y="424" width="552" height="56" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2" />
-        <text class="arrow-lbl" x="920" y="446" text-anchor="middle">* (mọi trạng thái &ne; CLOSED) &rarr; CANCELLED</text>
+        <text class="arrow-lbl" x="920" y="446" text-anchor="middle">* (mọi trạng thái ≠ CLOSED) → CANCELLED</text>
         <text class="node-sub" x="920" y="466" text-anchor="middle">Guard: [sum(confirmed_paid_vnd) == 0] / ghi AuditLog, thu hồi Cooldown</text>
         <line x1="644" y1="452" x2="600" y2="452" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-danger)" />
         <rect x="40" y="508" width="1160" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
@@ -180,7 +180,7 @@
         <rect x="636" y="550" width="168" height="72" rx="8" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2" />
         <text class="sub-lbl" x="720" y="576" text-anchor="middle" fill="#991B1B">DISPUTED</text>
         <text class="sub-desc" x="720" y="596" text-anchor="middle">Thành viên báo sai sót</text>
-        <text class="sub-desc" x="720" y="612" text-anchor="middle">(hỗ trợ &rarr; CLAIMED_PAID)</text>
+        <text class="sub-desc" x="720" y="612" text-anchor="middle">(hỗ trợ → CLAIMED_PAID)</text>
         <rect x="824" y="550" width="176" height="72" rx="8" fill="#E0E7FF" stroke="#818CF8" stroke-width="1.2" />
         <text class="sub-lbl" x="912" y="576" text-anchor="middle" fill="#3730A3">REFUND_DUE</text>
         <text class="sub-desc" x="912" y="596" text-anchor="middle">Host cần hoàn tiền thừa</text>
