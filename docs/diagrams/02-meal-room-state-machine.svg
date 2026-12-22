@@ -87,11 +87,11 @@
   <text class="node-name" x="578" y="344" text-anchor="middle">CLAIMING</text>
   <text class="node-sub" x="578" y="362" text-anchor="middle">Mode B · Chạm món chung/đếm</text>
 
-  <!-- Self-loop on ORDERING: switch_runner_up -->
+  <!-- Self-loop on ORDERING/CLAIMING: override_venue -->
   <path d="M 468 254 C 420 236, 420 296, 464 282" fill="none" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-muted)" />
   <rect x="268" y="252" width="152" height="32" rx="4" fill="#F8FAFC" />
-  <text class="arrow-lbl" x="418" y="264" text-anchor="end">switch_runner_up</text>
-  <text class="arrow-lbl" x="418" y="278" text-anchor="end">[quán 1 đóng cửa]</text>
+  <text class="arrow-lbl" x="418" y="264" text-anchor="end">override_venue</text>
+  <text class="arrow-lbl" x="418" y="278" text-anchor="end">[Host chọn #2/#3]</text>
 
   <!-- PICKING -> Dual-Mode Active (left vertical channel x=604) -->
   <line x1="604" y1="132" x2="604" y2="196" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-ink)" />

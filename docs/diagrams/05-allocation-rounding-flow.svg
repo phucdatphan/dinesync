@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" role="img" aria-labelledby="allocation-flow-title allocation-flow-desc">
+  <title id="allocation-flow-title">DineSync — BigInt Allocation &amp; Largest Remainder Flowchart</title>
+  <desc id="allocation-flow-desc">Lưu đồ quyết định từ tổng hóa đơn G kiểm tra bước làm tròn 1.000đ, tính phân số chính xác BigInt, phân bổ phần dư K bằng Largest Remainder với SHA256 chống thiên vị Host, rồi phân nhánh kết quả PENDING/PENDING_DELTA, CONFIRMED hoặc REFUND_DUE theo net_due.</desc>
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F172A" /></marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#047857" /></marker>
+    <marker id="arr-link" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#075985" /></marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3730A3" /></marker>
+  </defs>
+  <style>
+    .bg-paper { fill: #F8FAFC; }
+    .oval-node { fill: #F1F5F9; stroke: #0F172A; stroke-width: 1.4; }
+    .step-node { fill: #FFFFFF; stroke: #0F172A; stroke-width: 1.4; }
+    .step-focal { fill: #ECFDF5; stroke: #047857; stroke-width: 2; }
+    .diamond-node { fill: #FFFFFF; stroke: #0F172A; stroke-width: 1.4; }
+    .diamond-focal { fill: #ECFDF5; stroke: #047857; stroke-width: 2; }
+    .out-delta { fill: #E0F2FE; stroke: #075985; stroke-width: 1.4; }
+    .out-confirm { fill: #DCFCE7; stroke: #047857; stroke-width: 1.6; }
+    .out-refund { fill: #E0E7FF; stroke: #3730A3; stroke-width: 1.4; }
+    .node-name { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .node-name-focal { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #065F46; }
+    .node-sub { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 500; fill: #334155; }
+    .diamond-lbl { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; fill: #0F172A; }
+    .diamond-lbl-focal { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; fill: #065F46; }
+    .arrow-lbl { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #334155; }
+    .arrow-lbl-focal { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 700; fill: #047857; }
+    .arrow-lbl-link { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #075985; }
+    .arrow-lbl-indigo { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #3730A3; }
+    .eyebrow-svg { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9px; font-weight: 700; fill: #475569; letter-spacing: 0.1em; }
+    .out-title-delta { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; fill: #075985; }
+    .out-title-ok { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; fill: #166534; }
+    .out-title-ref { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; fill: #3730A3; }
+    .legend-lbl { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 500; fill: #475569; }
+  </style>
+
+  <!-- Canvas -->
+  <rect class="bg-paper" x="0" y="0" width="1240" height="760" rx="12" />
+  <text class="eyebrow-svg" x="48" y="28">SỐ HỌC HỮU TỶ BIGINT · KHÔNG DÙNG FLOAT IEEE-754</text>
+
+  <!-- Connectors -->
+  <line x1="620" y1="84" x2="620" y2="116" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-ink)" />
+
+  <path d="M 764 160 L 916 160 Q 924 160 924 168 L 924 236 Q 924 244 916 244 L 628 244" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arr-ink)" />
+  <rect x="776" y="138" width="144" height="14" rx="2" fill="#F8FAFC" />
+  <text class="arrow-lbl" x="848" y="148" text-anchor="middle">Có · bật U ∈ {1, 1000}</text>
+
+  <line x1="620" y1="200" x2="620" y2="236" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-ink)" />
+  <rect x="628" y="208" width="136" height="14" rx="2" fill="#F8FAFC" />
+  <text class="arrow-lbl" x="696" y="218" text-anchor="middle">Không · khóa U = 1 VNĐ</text>
+
+  <line x1="620" y1="248" x2="620" y2="276" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-ink)" />
+  <line x1="620" y1="344" x2="620" y2="376" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-ink)" />
+
+  <line x1="744" y1="420" x2="848" y2="420" stroke="#047857" stroke-width="2" marker-end="url(#arr-emerald)" />
+  <rect x="752" y="398" width="92" height="14" rx="2" fill="#F8FAFC" />
+  <text class="arrow-lbl-focal" x="798" y="408" text-anchor="middle">Có · K &gt; 0</text>
+
+  <path d="M 1028 456 L 1028 492 Q 1028 500 1020 500 L 628 500" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#arr-emerald)" />
+  <rect x="756" y="478" width="136" height="14" rx="2" fill="#F8FAFC" />
+  <text class="arrow-lbl-focal" x="824" y="488" text-anchor="middle">+U top K → final_i</text>
+
+  <line x1="620" y1="460" x2="620" y2="492" stroke="#475569" stroke-width="1.4" marker-end="url(#arr-ink)" />
+  <rect x="476" y="468" width="136" height="14" rx="2" fill="#F8FAFC" />
+  <text class="arrow-lbl" x="544" y="478" text-anchor="middle">Không · final_i = base</text>
+
+  <line x1="620" y1="504" x2="620" y2="532" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-ink)" />
+
+  <path d="M 444 576 L 232 576 Q 224 576 224 584 L 224 652" fill="none" stroke="#075985" stroke-width="1.5" marker-end="url(#arr-link)" />
+  <rect x="260" y="554" width="152" height="14" rx="2" fill="#F8FAFC" />
+  <text class="arrow-lbl-link" x="336" y="564" text-anchor="middle">net_due &gt; 0 (Còn thiếu)</text>
+
+  <line x1="620" y1="616" x2="620" y2="652" stroke="#047857" stroke-width="1.8" marker-end="url(#arr-emerald)" />
+  <rect x="628" y="624" width="108" height="14" rx="2" fill="#F8FAFC" />
+  <text class="arrow-lbl-focal" x="682" y="634" text-anchor="middle">net_due == 0</text>
+
+  <path d="M 796 576 L 1008 576 Q 1016 576 1016 584 L 1016 652" fill="none" stroke="#3730A3" stroke-width="1.5" marker-end="url(#arr-indigo)" />
+  <rect x="828" y="554" width="156" height="14" rx="2" fill="#F8FAFC" />
+  <text class="arrow-lbl-indigo" x="906" y="564" text-anchor="middle">net_due &lt; 0 (Thu thừa)</text>
+
+  <!-- Shapes -->
+  <rect class="oval-node" x="408" y="36" width="424" height="48" rx="24" />
+  <text class="node-name" x="620" y="58" text-anchor="middle">Đầu vào: S, D, F_net, V → Grand Total G (BigInt)</text>
+  <text class="node-sub" x="620" y="74" text-anchor="middle">G = S − D + F_net + V  (đơn vị VNĐ nguyên)</text>
+
+  <polygon class="diamond-node" points="620,120 764,160 620,200 476,160" />
+  <text class="diamond-lbl" x="620" y="164" text-anchor="middle">G % 1000 == 0?</text>
+
+  <circle cx="620" cy="244" r="4" fill="#0F172A" />
+
+  <rect class="step-node" x="364" y="280" width="512" height="64" rx="6" />
+  <text class="node-name" x="620" y="306" text-anchor="middle">Tính phân số chính xác BigInt (num / den)</text>
+  <text class="node-sub" x="620" y="328" text-anchor="middle">exact_i = S_i − D_i + F_i + V_i  →  base_i, rem_i, K = (G − ∑base_i) / U</text>
+
+  <polygon class="diamond-focal" points="620,380 744,420 620,460 496,420" />
+  <text class="diamond-lbl-focal" x="620" y="424" text-anchor="middle">K &gt; 0?</text>
+
+  <rect class="step-focal" x="852" y="384" width="348" height="72" rx="6" />
+  <text class="node-name-focal" x="1026" y="408" text-anchor="middle">Xếp hạng Largest Remainder</text>
+  <text class="node-sub" x="1026" y="426" text-anchor="middle">1. rem_i ↓  2. S_i ↓  3. SHA256(room:id) ↑</text>
+  <text class="node-sub" x="1026" y="444" text-anchor="middle">Cộng +U cho top K → exact_adj_i = final_i − exact_i</text>
+
+  <circle cx="620" cy="500" r="4" fill="#0F172A" />
+
+  <polygon class="diamond-node" points="620,536 796,576 620,616 444,576" />
+  <text class="diamond-lbl" x="620" y="580" text-anchor="middle">net_due = final_i − confirmed_paid</text>
+
+  <rect class="out-delta" x="56" y="656" width="336" height="64" rx="8" />
+  <text class="out-title-delta" x="224" y="682" text-anchor="middle">PENDING / PENDING_DELTA</text>
+  <text class="node-sub" x="224" y="704" text-anchor="middle">Sinh VietQR = net_due (cảnh báo nếu &lt; 2.000đ)</text>
+
+  <rect class="out-confirm" x="452" y="656" width="336" height="64" rx="8" />
+  <text class="out-title-ok" x="620" y="682" text-anchor="middle">CONFIRMED · 0đ SAI SỐ</text>
+  <text class="node-sub" x="620" y="704" text-anchor="middle">∑final_i === G (khớp biên lai từng đồng)</text>
+
+  <rect class="out-refund" x="848" y="656" width="336" height="64" rx="8" />
+  <text class="out-title-ref" x="1016" y="682" text-anchor="middle">REFUND_DUE · HOÀN TIỀN</text>
+  <text class="node-sub" x="1016" y="704" text-anchor="middle">Host hoàn lại |net_due|đ (không auto-confirm)</text>
+
+  <!-- Bottom Legend -->
+  <text class="legend-lbl" x="56" y="746">○ Oval: Khởi đầu / Tham số  ·  ◇ Thoi: Rẽ nhánh  ·  □ Khối: Bước tính  ·  ● Hợp lưu nhánh</text>
+</svg>

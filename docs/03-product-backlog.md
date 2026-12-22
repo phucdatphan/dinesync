@@ -58,13 +58,13 @@
   - **AC1 (Day 0 & Day 1 badges):** **Given** nhóm chốt *Cơm Tấm Cali* sáng nay (`0` ngày) hoặc hôm qua (`1` ngày), **When** mở vòng chọn quán mới, **Then** hiển thị nhãn `Vừa ăn hôm nay` / `Vừa ăn hôm qua` và trừ `-40 điểm`.
   - **AC2 (Decay curve):** **Given** quán ăn cách đây `2`, `3`, `4` ngày lịch (`UTC+7`), **When** tính điểm, **Then** mức trừ lần lượt là `-25`, `-10`, và `0`.
 
-#### `US-05` — Khởi động đếm ngược thông minh, Vòng quay công bằng & Đổi quán hạng 2
-- **Story:** Là **Host**, tôi muốn đồng hồ 60s chỉ chạy khi có đồng đội vào phòng (hoặc khi tôi bấm bắt đầu), tự chốt bằng vòng quay công bằng nếu hòa điểm, và cho phép đổi sang quán hạng 2 nếu quán thắng bị đóng cửa.
+#### `US-05` — Khởi động đếm ngược thông minh, Vòng quay công bằng & Quyền Host đổi quán linh hoạt
+- **Story:** Là **Host**, tôi muốn đồng hồ 60s chỉ chạy khi có đồng đội vào phòng (hoặc khi tôi bấm bắt đầu), gợi ý quán công bằng khi hòa điểm, và cho phép tôi chủ động đổi sang quán `#2`, `#3` hoặc quán khác trong deck nếu quán `#1` hết bàn hoặc đóng cửa.
 - **Ưu tiên:** `Must` · **Story Points:** `3` · **Traces:** `FR-08`, `BR-01`, `BR-04`
 - **Acceptance Criteria:**
   - **AC1 (Lobby trigger):** **Given** Host vừa tạo phòng ở `PICKING_LOBBY`, **When** thành viên thứ 2 tham gia (hoặc Host bấm *Bắt đầu đếm ngược*), **Then** trạng thái chuyển sang `PICKING` và đồng hồ bắt đầu đếm ngược `60s/90s/120s`.
   - **AC2 (Server-deterministic Tie-Breaker):** **Given** hết giờ (hoặc Host bấm *Chốt sớm*) và có `m ≥ 2` quán hòa điểm cao nhất, **When** server chốt nguyên tử, **Then** sắp xếp theo `venue_id ASC`, chọn quán thắng bằng `BigInt("0x"+SHA256(seed).slice(0,16)) % m` và lưu seed công khai để kiểm chứng.
-  - **AC3 (Runner-up fallback):** **Given** phòng đã sang `ORDERING` nhưng quán hạng 1 đóng cửa trên ShopeeFood/Grab, **When** Host bấm *Đổi sang quán hạng 2*, **Then** phòng cập nhật sang quán đứng thứ 2 và ghi `AuditLog`.
+  - **AC3 (Flexible Host venue override):** **Given** phòng đã có bảng xếp hạng sau `PICKING` (hoặc đang ở `ORDERING`/`CLAIMING`) nhưng quán `#1` hết bàn hoặc đóng cửa trên ShopeeFood/Grab, **When** Host bấm chọn thủ công sang quán `#2`, `#3` hoặc một quán khác trong deck, **Then** phòng cập nhật `selected_venue_id`, tự đồng bộ thực đơn tương ứng và ghi `AuditLog`.
 
 ---
 

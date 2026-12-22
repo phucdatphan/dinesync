@@ -3,9 +3,19 @@
 Tất cả các thay đổi đáng chú ý của **DineSync** được ghi nhận theo định dạng [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) và gắn thẻ theo từng Sprint Agile/Scrum.
 
 ## [Unreleased]
-### Planned for Sprint 1 (`v0.2.0-prototype`)
-- 5 sơ đồ kiến trúc & nghiệp vụ (HTML/SVG/PNG): User Journey, Meal Room State Machine, Collaborative Sequence, ERD, Allocation & Rounding Flowchart.
-- Design System (`design-system/dinesync/MASTER.md` & CSS tokens).
+### Added in Sprint 1 (Design System & Diagrams — Chặng 1.1 – 1.2)
+- Hệ thống thiết kế **Crisp FinTech Flat** (`design-system/dinesync/MASTER.md`, `tokens.css`, `preview.html`) với ngữ nghĩa 6 trạng thái đối soát, khung VietQR Quiet Zone `#FFFFFF`, font `Be Vietnam Pro` + `JetBrains Mono` (`tabular-nums`) và vùng chạm tối thiểu `44×44px`.
+- Bộ **5 sơ đồ kiến trúc, dữ liệu, thuật toán và UX** hoàn chỉnh ở cả 3 định dạng **HTML tương tác / SVG vector / PNG độ nét cao** (`docs/diagrams/`):
+  - `01-user-journey-contexts`: Hành trình người dùng 5 bước qua 4 bối cảnh thực tế `C1–C4`.
+  - `02-meal-room-state-machine`: Máy trạng thái 8 node `MealRoom` và 6 trạng thái đối soát.
+  - `03-collaborative-sequence`: Luồng 11 thông điệp giữa Host, Thành viên, Engine và VietQR client-side kèm nhánh `409 Conflict`.
+  - `04-data-model-erd`: Mô hình thực thể 9 bảng xoay quanh `MealRoom`.
+  - `05-allocation-rounding-flow`: Lưu đồ phân bổ `BigInt`, *Largest Remainder* chống thiên vị bằng `SHA256` và nhánh `PENDING_DELTA` / `REFUND_DUE`.
+
+### Changed in Sprint 1
+- Cập nhật `FR-08`, `BR-04` (`docs/02-brd-srs.md`), `US-05` (`docs/03-product-backlog.md`) và Sơ đồ `02`: chuẩn hóa bảng điểm 60s ở vai trò gợi ý xếp hạng, cho phép Host đổi thủ công sang bất kỳ quán nào trong danh sách (`#2`, `#3` hoặc quán khác trong deck) kèm đồng bộ thực đơn và ghi `AuditLog`.
+
+### Remaining for Sprint 1 (`v0.2.0-prototype`)
 - Interactive Mobile-First Prototype 5 màn hình (`prototype/`) kèm kiểm định UX/a11y.
 - Đồng bộ wireframe/màn hình và diagram lên Figma.
 

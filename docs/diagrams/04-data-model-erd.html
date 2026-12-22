@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DineSync · Sơ đồ 04 — Data Model ERD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/dinesync/tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: var(--ds-space-8) var(--ds-space-4);
+      background: var(--ds-bg-canvas);
+      color: var(--ds-ink-primary);
+      font-family: var(--ds-font-sans);
+      line-height: var(--ds-leading-body);
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; }
+    .header { margin-bottom: var(--ds-space-5); }
+    .eyebrow {
+      font-family: var(--ds-font-mono);
+      font-size: var(--ds-text-xs);
+      font-weight: 600;
+      color: var(--ds-primary-ink);
+      background: var(--ds-primary-tint);
+      border: 1px solid var(--ds-status-success-border);
+      padding: 4px 10px;
+      border-radius: var(--ds-radius-badge);
+      display: inline-block;
+      margin-bottom: var(--ds-space-2);
+    }
+    h1 { margin: 0 0 var(--ds-space-1); font-size: var(--ds-text-2xl); line-height: var(--ds-leading-tight); }
+    .subtitle { margin: 0; font-size: var(--ds-text-sm); color: var(--ds-ink-muted); }
+    .diagram-shell {
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-card);
+      padding: var(--ds-space-4);
+      overflow-x: auto;
+      margin-bottom: var(--ds-space-5);
+    }
+    .diagram-shell svg { display: block; min-width: 980px; width: 100%; height: auto; }
+    .cards {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 0.9fr;
+      gap: var(--ds-space-4);
+    }
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-hairline);
+      border-radius: var(--ds-radius-card);
+      padding: var(--ds-space-4);
+    }
+    .card h2 { margin: 0 0 6px; font-size: var(--ds-text-base); font-weight: 700; }
+    .card p { margin: 0; font-size: var(--ds-text-sm); color: var(--ds-ink-secondary); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <span class="eyebrow">SƠ ĐỒ 04 / 05 · DATA MODEL ERD</span>
+      <h1>Mô Hình Thực Thể Quan Hệ (ER / Domain Model)</h1>
+      <p class="subtitle">Cấu trúc 9 thực thể xoay quanh aggregate root <code>MealRoom</code> — hỗ trợ nhóm quen không cần đăng ký, Cooldown 3 ngày, BigInt Bill &amp; Sổ cái Đối soát.</p>
+    </header>
+
+    <section class="diagram-shell" aria-label="Sơ đồ thực thể quan hệ DineSync">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" role="img" aria-labelledby="data-model-erd-title data-model-erd-desc">
+        <title id="data-model-erd-title">DineSync — Data Model ERD (9 Entities)</title>
+        <desc id="data-model-erd-desc">Sơ đồ 9 thực thể dữ liệu gồm Group, Venue, VenueVisitLog, RoomMember, MealRoom trung tâm, AuditLog, ItemClaim, BillItem và SettlementRecord cùng các quan hệ bản số 1-N.</desc>
+        <defs>
+          <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748B" /></marker>
+          <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#047857" /></marker>
+        </defs>
+        <style>
+          .bg-paper { fill: #F8FAFC; }
+          .ent-box { fill: #FFFFFF; stroke: #0F172A; stroke-width: 1.3; }
+          .ent-focal { fill: #ECFDF5; stroke: #047857; stroke-width: 2; }
+          .ent-store { fill: #F8FAFC; stroke: #64748B; stroke-width: 1.2; }
+          .ent-head-line { stroke: #E2E8F0; stroke-width: 1; }
+          .ent-head-focal-line { stroke: #86EFAC; stroke-width: 1.2; }
+          .eyebrow-svg { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8px; font-weight: 600; fill: #64748B; letter-spacing: 0.14em; }
+          .ent-name { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+          .ent-name-focal { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #065F46; }
+          .field { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 500; fill: #334155; }
+          .field-pk { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 700; fill: #0F172A; }
+          .field-fk { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #075985; }
+          .card-lbl { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9.5px; font-weight: 700; fill: #475569; }
+          .card-lbl-focal { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9.5px; font-weight: 700; fill: #047857; }
+          .legend-lbl { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 500; fill: #475569; }
+        </style>
+
+        <!-- Background Canvas -->
+        <rect class="bg-paper" x="0" y="0" width="1240" height="720" rx="12" />
+        <text class="eyebrow-svg" x="48" y="28">LƯỢC ĐỒ QUAN HỆ · PK (#) · FK (→)</text>
+
+        <!-- Orthogonal Relationship Connectors (drawn BEFORE entity boxes) -->
+        <!-- 1. Group -> Venue -->
+        <line x1="348" y1="116" x2="472" y2="116" stroke="#64748B" stroke-width="1.4" />
+        <rect x="356" y="96" width="24" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="368" y="106" text-anchor="middle">1</text>
+        <rect x="388" y="96" width="36" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="406" y="106" text-anchor="middle">has</text>
+        <rect x="432" y="96" width="32" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="448" y="106" text-anchor="middle">0..N</text>
+
+        <!-- 2. Venue -> VenueVisitLog -->
+        <line x1="768" y1="116" x2="892" y2="116" stroke="#64748B" stroke-width="1.4" />
+        <rect x="776" y="96" width="24" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="788" y="106" text-anchor="middle">1</text>
+        <rect x="808" y="96" width="44" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="830" y="106" text-anchor="middle">visits</text>
+        <rect x="856" y="96" width="28" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="870" y="106" text-anchor="middle">0..N</text>
+
+        <!-- 3. Group -> MealRoom (elbow) -->
+        <path d="M 268 176 L 268 216 Q 268 224 276 224 L 496 224 Q 504 224 504 232 L 504 256" fill="none" stroke="#64748B" stroke-width="1.4" />
+        <rect x="276" y="188" width="24" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="288" y="198" text-anchor="middle">1</text>
+        <rect x="356" y="204" width="52" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="382" y="214" text-anchor="middle">hosts</text>
+        <rect x="512" y="232" width="32" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="528" y="242" text-anchor="middle">0..N</text>
+
+        <!-- 4. Venue -> MealRoom (vertical) -->
+        <line x1="620" y1="212" x2="620" y2="256" stroke="#64748B" stroke-width="1.4" />
+        <rect x="628" y="216" width="32" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="644" y="226" text-anchor="middle">0..1</text>
+        <rect x="628" y="236" width="32" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="644" y="246" text-anchor="middle">0..N</text>
+
+        <!-- 5. MealRoom -> RoomMember (horizontal) -->
+        <line x1="436" y1="340" x2="348" y2="340" stroke="#047857" stroke-width="1.6" />
+        <rect x="404" y="318" width="24" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl-focal" x="416" y="328" text-anchor="middle">1</text>
+        <rect x="356" y="318" width="40" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl-focal" x="376" y="328" text-anchor="middle">1..30</text>
+
+        <!-- 6. MealRoom -> AuditLog (horizontal) -->
+        <line x1="804" y1="340" x2="892" y2="340" stroke="#64748B" stroke-width="1.4" />
+        <rect x="812" y="318" width="24" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="824" y="328" text-anchor="middle">1</text>
+        <rect x="852" y="318" width="32" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="868" y="328" text-anchor="middle">0..N</text>
+
+        <!-- 7. MealRoom -> BillItem (vertical focal) -->
+        <line x1="620" y1="448" x2="620" y2="508" stroke="#047857" stroke-width="1.6" />
+        <rect x="628" y="454" width="24" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl-focal" x="640" y="464" text-anchor="middle">1</text>
+        <rect x="628" y="486" width="44" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl-focal" x="650" y="496" text-anchor="middle">0..100</text>
+
+        <!-- 8. BillItem -> ItemClaim (horizontal) -->
+        <line x1="472" y1="584" x2="348" y2="584" stroke="#64748B" stroke-width="1.4" />
+        <rect x="440" y="562" width="24" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="452" y="572" text-anchor="middle">1</text>
+        <rect x="388" y="562" width="44" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="410" y="572" text-anchor="middle">splits</text>
+        <rect x="352" y="562" width="32" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="368" y="572" text-anchor="middle">0..N</text>
+
+        <!-- 9. RoomMember -> ItemClaim (vertical) -->
+        <line x1="196" y1="424" x2="196" y2="516" stroke="#64748B" stroke-width="1.4" />
+        <rect x="204" y="432" width="24" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="216" y="442" text-anchor="middle">1</text>
+        <rect x="204" y="492" width="32" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl" x="220" y="502" text-anchor="middle">0..N</text>
+
+        <!-- 10. MealRoom -> SettlementRecord (elbow) -->
+        <path d="M 740 448 L 740 464 Q 740 472 748 472 L 1032 472 Q 1040 472 1040 480 L 1040 496" fill="none" stroke="#047857" stroke-width="1.6" />
+        <rect x="748" y="452" width="24" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl-focal" x="760" y="462" text-anchor="middle">1</text>
+        <rect x="832" y="452" width="56" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl-focal" x="860" y="462" text-anchor="middle">settles</text>
+        <rect x="1048" y="476" width="32" height="14" rx="2" fill="#F8FAFC" />
+        <text class="card-lbl-focal" x="1064" y="486" text-anchor="middle">1..N</text>
+
+        <!-- Entities Row 1 -->
+        <!-- 1. Group -->
+        <rect class="ent-box" x="48" y="56" width="300" height="120" rx="6" />
+        <line class="ent-head-line" x1="48" y1="96" x2="348" y2="96" />
+        <text class="eyebrow-svg" x="64" y="70">ENTITY · NHÓM QUEN</text>
+        <text class="ent-name" x="64" y="88">Group</text>
+        <text class="field-pk" x="64" y="114"># group_code (string · /g/...)</text>
+        <text class="field" x="64" y="134">  name (2–40 chars)</text>
+        <text class="field" x="64" y="154">  created_at (UTC timestamp)</text>
+
+        <!-- 2. Venue -->
+        <rect class="ent-box" x="472" y="56" width="296" height="156" rx="6" />
+        <line class="ent-head-line" x1="472" y1="96" x2="768" y2="96" />
+        <text class="eyebrow-svg" x="488" y="70">ENTITY · DANH BẠ QUÁN</text>
+        <text class="ent-name" x="488" y="88">Venue</text>
+        <text class="field-pk" x="488" y="114"># venue_id (UUID)</text>
+        <text class="field-fk" x="488" y="134">→ group_code (nullable · deck mẫu)</text>
+        <text class="field" x="488" y="154">  name · price_tier (≤50k/100k/&gt;100k)</text>
+        <text class="field" x="488" y="174">  tags[] (SOUP | SPICY | DINE_IN | DEL)</text>
+        <text class="field" x="488" y="194">  avg_price_vnd (int BigInt)</text>
+
+        <!-- 3. VenueVisitLog -->
+        <rect class="ent-store" x="892" y="56" width="300" height="140" rx="6" />
+        <line class="ent-head-line" x1="892" y1="96" x2="1192" y2="96" />
+        <text class="eyebrow-svg" x="908" y="70">LOG · COOLDOWN 3 NGÀY</text>
+        <text class="ent-name" x="908" y="88">VenueVisitLog</text>
+        <text class="field-pk" x="908" y="114"># visit_id (UUID)</text>
+        <text class="field-fk" x="908" y="134">→ group_code · → venue_id</text>
+        <text class="field-fk" x="908" y="154">→ room_id (ghi khi bill_v1 khóa)</text>
+        <text class="field" x="908" y="174">  visit_date_vn (DATE Asia/HCM UTC+7)</text>
+
+        <!-- Entities Row 2 -->
+        <!-- 4. RoomMember -->
+        <rect class="ent-box" x="48" y="268" width="300" height="156" rx="6" />
+        <line class="ent-head-line" x1="48" y1="308" x2="348" y2="308" />
+        <text class="eyebrow-svg" x="64" y="282">ENTITY · NGƯỜI THAM GIA</text>
+        <text class="ent-name" x="64" y="300">RoomMember</text>
+        <text class="field-pk" x="64" y="326"># member_id (UUID · ≤ 30/phòng)</text>
+        <text class="field-fk" x="64" y="346">→ room_id</text>
+        <text class="field" x="64" y="366">  display_name (unique per room)</text>
+        <text class="field" x="64" y="386">  member_secret (hash cookie)</text>
+        <text class="field" x="64" y="406">  is_host_payer · veto_tags[] (max 2)</text>
+
+        <!-- 5. MealRoom (FOCAL ROOT) -->
+        <rect class="ent-focal" x="436" y="256" width="368" height="192" rx="6" />
+        <line class="ent-head-focal-line" x1="436" y1="296" x2="804" y2="296" />
+        <text class="eyebrow-svg" x="452" y="270">AGGREGATE ROOT · PHÒNG ĂN</text>
+        <text class="ent-name-focal" x="452" y="288">MealRoom</text>
+        <text class="field-pk" x="452" y="314"># room_id · room_code (6-char safe alphabet)</text>
+        <text class="field-fk" x="452" y="334">→ group_code · → selected_venue_id</text>
+        <text class="field" x="452" y="354">  mode (ORDER_POOLING | SELF_CLAIM)</text>
+        <text class="field" x="452" y="374">  status (DRAFT .. SETTLING .. CLOSED)</text>
+        <text class="field" x="452" y="394">  revision (lock 409) · bill_version (int)</text>
+        <text class="field" x="452" y="414">  host_token_hash · pin_retry_count (max 5)</text>
+        <text class="field" x="452" y="434">  bank_bin · account_no (ẩn sau 7 ngày CLOSED)</text>
+
+        <!-- 6. AuditLog -->
+        <rect class="ent-store" x="892" y="268" width="300" height="156" rx="6" />
+        <line class="ent-head-line" x1="892" y1="308" x2="1192" y2="308" />
+        <text class="eyebrow-svg" x="908" y="282">STORE · TRUY VẾT BẤT BIẾN</text>
+        <text class="ent-name" x="908" y="300">AuditLog</text>
+        <text class="field-pk" x="908" y="326"># log_id (UUID)</text>
+        <text class="field-fk" x="908" y="346">→ room_id</text>
+        <text class="field" x="908" y="366">  action (UNLOCK | OVERRIDE_VENUE | QR_CHG)</text>
+        <text class="field" x="908" y="386">  actor_role · reason_text (≥ 5 chars)</text>
+        <text class="field" x="908" y="406">  diff_json · created_at</text>
+
+        <!-- Entities Row 3 -->
+        <!-- 7. ItemClaim -->
+        <rect class="ent-box" x="48" y="516" width="300" height="140" rx="6" />
+        <line class="ent-head-line" x1="48" y1="556" x2="348" y2="556" />
+        <text class="eyebrow-svg" x="64" y="530">ENTITY · CHẠM PHẦN MÓN</text>
+        <text class="ent-name" x="64" y="548">ItemClaim</text>
+        <text class="field-pk" x="64" y="574"># claim_id (UNIQUE item_id + member_id)</text>
+        <text class="field-fk" x="64" y="594">→ item_id · → member_id</text>
+        <text class="field" x="64" y="614">  units_claimed (int ≥ 0)</text>
+        <text class="field" x="64" y="634">  updated_at (optimistic UI sync)</text>
+
+        <!-- 8. BillItem -->
+        <rect class="ent-box" x="472" y="508" width="296" height="156" rx="6" />
+        <line class="ent-head-line" x1="472" y1="548" x2="768" y2="548" />
+        <text class="eyebrow-svg" x="488" y="522">ENTITY · DÒNG MÓN HÓA ĐƠN</text>
+        <text class="ent-name" x="488" y="540">BillItem</text>
+        <text class="field-pk" x="488" y="566"># item_id (UUID · ≤ 100/phòng)</text>
+        <text class="field-fk" x="488" y="586">→ room_id</text>
+        <text class="field" x="488" y="606">  name · claim_mode (SHARED | COUNTED)</text>
+        <text class="field" x="488" y="626">  quantity (int ≥ 1)</text>
+        <text class="field" x="488" y="646">  unit_price_vnd (BigInt ≥ 0)</text>
+
+        <!-- 9. SettlementRecord -->
+        <rect class="ent-box" x="892" y="496" width="300" height="176" rx="6" />
+        <line class="ent-head-line" x1="892" y1="536" x2="1192" y2="536" />
+        <text class="eyebrow-svg" x="908" y="510">LEDGER · ĐỐI SOÁT TỪNG ĐỒNG</text>
+        <text class="ent-name" x="908" y="528">SettlementRecord</text>
+        <text class="field-pk" x="908" y="554"># record_id (UUID)</text>
+        <text class="field-fk" x="908" y="574">→ room_id · → member_id · bill_version</text>
+        <text class="field" x="908" y="594">  final_vnd (BigInt sau Largest Rem.)</text>
+        <text class="field" x="908" y="614">  confirmed_paid_vnd (tiền thật đã thu)</text>
+        <text class="field" x="908" y="634">  net_due_vnd (= final - confirmed)</text>
+        <text class="field" x="908" y="654">  status (PENDING .. REFUND_DUE .. CONF)</text>
+
+        <!-- Bottom Legend Strip -->
+        <line x1="48" y1="684" x2="1192" y2="684" stroke="#E2E8F0" stroke-width="1" />
+        <text class="legend-lbl" x="48" y="704"># Khóa chính (PK)</text>
+        <text class="legend-lbl" x="220" y="704" fill="#075985">→ Khóa ngoại (FK)</text>
+        <text class="legend-lbl" x="412" y="704" fill="#047857">■ MealRoom: Aggregate Root · quản revision &amp; trạng thái</text>
+        <text class="legend-lbl" x="860" y="704">BigInt integer VND (không lưu float)</text>
+      </svg>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>Aggregate Root &amp; Khóa lạc quan (<code>revision</code>)</h2>
+        <p>Mọi thao tác thêm/chạm món đều tăng <code>MealRoom.revision</code>. Khi khóa bill (<code>SETTLING</code>), <code>bill_version</code> tăng lên và sinh snapshot mới trong <code>SettlementRecord</code> mà không xóa lịch sử đã trả.</p>
+      </article>
+      <article class="card">
+        <h2>Tách <code>BillItem.claim_mode</code> cho đồ ăn &amp; đồ uống</h2>
+        <p><code>SHARED_POOL</code> chia đều cho tập thành viên có <code>units_claimed &gt; 0</code>, trong khi <code>COUNTED_UNITS</code> buộc tổng chạm khớp chính xác <code>quantity</code> trước khi khóa bill.</p>
+      </article>
+      <article class="card">
+        <h2>Sổ cái tiền thật &amp; ẩn PII STK sau 7 ngày</h2>
+        <p>Tách riêng <code>final_vnd</code> và <code>confirmed_paid_vnd</code> để tính <code>net_due_vnd</code> chính xác sau khi mở khóa sửa bill, đồng thời tự ẩn <code>account_no</code> sau 7 ngày phòng <code>CLOSED</code>.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
